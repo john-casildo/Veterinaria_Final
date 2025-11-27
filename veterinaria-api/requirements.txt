@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+pydantic[email] 
+Faker
+# --- Dependencias de Auth (Ejercicio 10) ---
+python-jose[cryptography] # Para JWT
+passlib                  
+bcrypt==4.0.1            
+fastapi-limiter           # Para Rate Limiting
+redis                     # Cliente de Redis para el limiter
+python-multipart

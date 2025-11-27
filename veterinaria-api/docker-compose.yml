@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:14
+    container_name: veterinaria_db
+    environment:
+      POSTGRES_DB: vet_clinic_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: amigo123
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - veterinaria_network
+
+  # --- NUEVO SERVICIO REDIS (Ejercicio 10) ---
+  redis:
+    image: redis:7
+    container_name: veterinaria_redis
+    networks:
+      - veterinaria_network
+    ports:
+      - "6379:6379"
+  
+  api:
+    build: .
+    container_name: veterinaria_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:amigo123@db:5432/vet_clinic_db
+      # --- VARIABLES DE ENTORNO (Ejercicio 10) ---
+      REDIS_URL: redis://redis:6379
+      SECRET_KEY: "tu_llave_secreta_aqui_debe_ser_larga_y_aleatoria"
+    depends_on:
+      - db
+      - redis # Asegura que redis inicie antes que la API
+    volumes:
+      - ./app:/code/app
+      - ./alembic:/code/alembic
+      - ./scripts:/code/scripts
+      - ./alembic.ini:/code/alembic.ini
+    networks:
+      - veterinaria_network
+
+  
+ 
+
+volumes:
+  postgres_data:
+
+networks:
+  veterinaria_network:
+    driver: bridge

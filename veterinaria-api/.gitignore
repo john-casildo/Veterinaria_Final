@@ -1,0 +1,28 @@
+# Bytecode compilado
+__pycache__/
+*.pyc
+
+# Archivos de entorno virtual
+.venv/
+venv/
+ENV/
+myenv/
+
+# Archivos del editor
+.idea/
+.vscode/
+
+# Logs y bases de datos locales
+*.log
+*.db
+*.sqlite3
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Environment Variables
+.env
+
+# Postman
+Veterinaria-Env.json
